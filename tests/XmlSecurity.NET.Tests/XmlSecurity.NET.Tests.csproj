@@ -9,7 +9,8 @@
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
     <PackageReference Include="xunit" Version="2.9.3" />
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" PrivateAssets="all" />
-    <ProjectReference Include="../../src/XmlSecurity.NET/XmlSecurity.NET.csproj" />
+    <ProjectReference Include="../../src/XmlSecurity.NET/XmlSecurity.NET.csproj" Condition="'$(CandidateVersion)' == ''" />
+    <PackageReference Include="XmlSecurity.NET" Version="[$(CandidateVersion)]" Condition="'$(CandidateVersion)' != ''" />
     <None Update="Fixtures/**/*" CopyToOutputDirectory="PreserveNewest" />
     <Using Include="Xunit" />
   </ItemGroup>

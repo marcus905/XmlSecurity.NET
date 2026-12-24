@@ -1,0 +1,110 @@
+name: CI and NuGet release
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Request approval to publish the tested package to NuGet.org
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    outputs:
+      hash: ${{ steps.pack.outputs.hash }}
+      version: ${{ steps.pack.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - name: Build, test and pack once
+        id: pack
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          dotnet restore XmlSecurity.NET.slnx
+          dotnet build XmlSecurity.NET.slnx -c Release --no-restore -p:ContinuousIntegrationBuild=true
+          dotnet test XmlSecurity.NET.slnx -c Release --no-build --no-restore
+          $project = 'src/XmlSecurity.NET/XmlSecurity.NET.csproj'
+          $version = (dotnet msbuild $project -getProperty:PackageVersion).Trim()
+          dotnet pack $project -c Release --no-restore --no-build -o candidate "-p:RepositoryUrl=$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY" "-p:RepositoryCommit=$env:GITHUB_SHA"
+          $hash = (Get-FileHash "candidate/XmlSecurity.NET.$version.nupkg").Hash
+          "hash=$hash" >> $env:GITHUB_OUTPUT
+          "version=$version" >> $env:GITHUB_OUTPUT
+          "XmlSecurity.NET $version SHA-256 $hash" >> $env:GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: candidate
+          path: candidate/*.nupkg
+          if-no-files-found: error
+
+  test:
+    needs: pack
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: candidate
+          path: candidate
+      - name: Test the package with DSS and Santuario
+        shell: pwsh
+        env:
+          NUGET_PACKAGES: ${{ runner.temp }}/packages
+          VERSION: ${{ needs.pack.outputs.version }}
+          SHA256: ${{ needs.pack.outputs.hash }}
+        run: ./tests/oracle/Test-Package.ps1 -Feed candidate -Version $env:VERSION -Sha256 $env:SHA256
+
+  publish:
+    needs: [pack, test]
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main' && github.repository == 'marcus905/XmlSecurity.NET'
+    runs-on: ubuntu-latest
+    environment: nuget
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: candidate
+          path: candidate
+      - name: Verify the tested package
+        shell: pwsh
+        env:
+          SHA256: ${{ needs.pack.outputs.hash }}
+          VERSION: ${{ needs.pack.outputs.version }}
+        run: |
+          $package = "candidate/XmlSecurity.NET.$env:VERSION.nupkg"
+          if ((Get-FileHash $package).Hash -ne $env:SHA256) { throw 'Package hash mismatch.' }
+          "PACKAGE=$package" >> $env:GITHUB_ENV
+      - uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        id: login
+        with:
+          user: marcus905
+      - name: Publish to NuGet.org
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+        run: dotnet nuget push "$PACKAGE" --source https://api.nuget.org/v3/index.json
