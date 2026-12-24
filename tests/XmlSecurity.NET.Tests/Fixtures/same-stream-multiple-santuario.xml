@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><Envelope xmlns="urn:envelope" xmlns:a="urn:attr" xmlns:p="urn:payload" xml:lang="fr">
+  <p:First Id="alpha" a:code="A&#13;1">
+    <Text>café<![CDATA[<content>]]><?inside keep?><!-- excluded --></Text>
+  </p:First>
+  <Gap Id="unsigned">unsigned</Gap>
+  <Second xmlns:p="urn:shadow" Id="beta">
+    <p:Text>two&#13;lines</p:Text>
+    <empty xmlns=""/>
+  </Second>
+  <After>unsigned too</After>
+<ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#"><ds:SignedInfo><ds:CanonicalizationMethod Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#"/><ds:SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"/><ds:Reference URI="#beta"><ds:Transforms><ds:Transform Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#"/></ds:Transforms><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>Lv6F8J8ZgbirSzm/WPkB6qNbCAMBwvjZitcINBFGQQs=</ds:DigestValue></ds:Reference><ds:Reference URI="#alpha"><ds:Transforms><ds:Transform Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#"/></ds:Transforms><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>2STVYzf5yBIX22QBJwDgRB/2xVWw4qYumFImoxMult4=</ds:DigestValue></ds:Reference></ds:SignedInfo><ds:SignatureValue>QZ9mDj68F6l3XZ1D4CxLu5cuzBuiBCZVoPhXLhlKEXO1sDehsI7V0XBY2PCPMlaJ2vWWuAs4tROw&#13;
+vd7B55OdlCtBED47YpnEWiyGLSNt4pi+VNMeFq4oSi9Jlm+l6kCRhsWDvEQeZstjxMCyC99Flya6&#13;
+UhZ63gUgJLFKfD3mzDRtv3Pf6mRJ+k9B2T37L9YL5Siikl4NMWOXvjhbaVQX6NnzOm8hZU5/4eYh&#13;
+BqwUhqzFqclyRwDUMVc9nUvi4gE+akFYty+aUKGuNMaBzvre5S6kMgQm4tWAsP64HbBvBdnAr8/q&#13;
+xZopKRlTrz24log8D8luk3EWspdrqAxCXVNGQg==</ds:SignatureValue></ds:Signature></Envelope>

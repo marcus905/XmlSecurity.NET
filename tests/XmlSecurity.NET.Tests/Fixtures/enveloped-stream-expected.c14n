@@ -1,0 +1,11 @@
+<?before keep?>
+<?empty?>
+<Envelope xmlns="urn:envelope" xml:lang="fr"><?first keep?>
+  <p:Payload xmlns:a="urn:attr" xmlns:p="urn:payload" a:flag="x&#xD;y&#x9;z">
+    <Text>café&#xD;&lt;content&gt;<?inside keep?></Text>
+    <plain xmlns=""><a:Empty xmlns:a="urn:shadow"></a:Empty></plain>
+  </p:Payload>
+  <?last?>
+</Envelope>
+<?after keep?>
+<?finish?>

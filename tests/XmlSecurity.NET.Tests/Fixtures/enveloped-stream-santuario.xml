@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><?before keep?><!-- excluded prolog --><?empty?><Envelope xmlns="urn:envelope" xmlns:a="urn:attr" xmlns:p="urn:payload" xmlns:u="urn:unused" xml:lang="fr"><?first keep?>
+  <p:Payload a:flag="x&#13;y&#9;z">
+    <Text>café&#13;<![CDATA[<content>]]><?inside keep?><!-- excluded --></Text>
+    <plain xmlns=""><a:Empty xmlns:a="urn:shadow"/></plain>
+  </p:Payload>
+  <?last?>
+<ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#"><ds:SignedInfo><ds:CanonicalizationMethod Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#"/><ds:SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"/><ds:Reference URI=""><ds:Transforms><ds:Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/><ds:Transform Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#"/></ds:Transforms><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>RO0aPrCmprt0lRqt2HtiZj8xxGaI6xxKy+/tqI472sE=</ds:DigestValue></ds:Reference></ds:SignedInfo><ds:SignatureValue>L+Lfu0WwQ8ZapoMQ+n6yunSgUKpeJ2RBig+4ZjLJfc5TBHGldXjycn+M83jlKD5GrgzPNotDcN6+&#13;
+wuiPsK+pLrWJ1nbf1AA1CQDwe7UAO1CJHT9efsv7TvoqcJuwJrIblubf8qpg1UsH3BIxObXCBsx/&#13;
+qqgvBYCQwXJk94NNPgzmCsijSRoIvkK8ShnMrvYzH84B25Fdkb4gRQuRDOSz5DpBOv4xHRnDeo66&#13;
+/vAOlteh0a+Fm+Q5Zx3gmh8vZR77VR5ENtCattYiw12V6DT6NyVtax68KjTlZ3o2EI7kH4pvvKav&#13;
+5Dv5zBu/e+xyKo/V0njlFdTSo4V3P2x6TRaPkw==</ds:SignatureValue></ds:Signature></Envelope><!-- excluded epilog --><?after keep?><?finish?>

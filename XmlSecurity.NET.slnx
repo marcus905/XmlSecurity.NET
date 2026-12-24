@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/XmlSecurity.NET/XmlSecurity.NET.csproj" />
+  <Project Path="tests/XmlSecurity.NET.Tests/XmlSecurity.NET.Tests.csproj" />
+</Solution>

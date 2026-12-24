@@ -1,0 +1,2 @@
+<?chains mode="test"?>
+<d:Document xmlns:d="urn:xmlsecurity:transforms" xml:base="top/" xml:id="scope"><d:Keep n="1">left</d:Keep><d:Omitted xml:base="branch/" xml:lang="fr"><d:Keep n="2">right</d:Keep></d:Omitted><d:Plain Id="unfiltered">one<!-- omitted -->two</d:Plain><d:Encoded Id="doubleencoded"><d:Chunk>QUFF</d:Chunk><d:Ignore>Zm9v</d:Ignore><d:Chunk>Qy93PT0=</d:Chunk></d:Encoded></d:Document>

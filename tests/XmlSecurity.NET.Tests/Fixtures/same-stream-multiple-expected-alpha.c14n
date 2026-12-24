@@ -1,0 +1,3 @@
+<p:First xmlns:a="urn:attr" xmlns:p="urn:payload" Id="alpha" a:code="A&#xD;1">
+    <Text xmlns="urn:envelope">café&lt;content&gt;<?inside keep?></Text>
+  </p:First>

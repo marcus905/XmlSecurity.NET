@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<?before keep?>
+<!-- excluded prolog -->
+<?empty?>
+<Envelope xmlns="urn:envelope" xmlns:p="urn:payload" xmlns:a="urn:attr" xmlns:u="urn:unused" xml:lang="fr"><?first keep?>
+  <p:Payload a:flag="x&#xD;y&#x9;z">
+    <Text>café&#xD;<![CDATA[<content>]]><?inside keep?><!-- excluded --></Text>
+    <plain xmlns=""><a:Empty xmlns:a="urn:shadow"/></plain>
+  </p:Payload>
+  <?last?>
+</Envelope>
+<!-- excluded epilog -->
+<?after keep?>
+<?finish?>

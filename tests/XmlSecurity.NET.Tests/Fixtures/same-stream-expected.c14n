@@ -1,0 +1,4 @@
+<p:Payload xmlns:a="urn:attr" xmlns:p="urn:payload" Id="payload" a:flag="x&#xD;y">
+    <Text xmlns="urn:envelope">café&#xD;&lt;content&gt;<?inside keep?></Text>
+    <plain><a:Empty xmlns:a="urn:shadow"></a:Empty></plain>
+  </p:Payload>

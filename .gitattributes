@@ -1,0 +1,2 @@
+src/XmlSecurity.NET/Transforms/*.cs -text
+tests/XmlSecurity.NET.Tests/Fixtures/** -text

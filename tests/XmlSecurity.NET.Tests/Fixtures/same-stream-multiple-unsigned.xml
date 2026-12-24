@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<Envelope xmlns="urn:envelope" xmlns:p="urn:payload" xmlns:a="urn:attr" xml:lang="fr">
+  <p:First Id="alpha" a:code="A&#xD;1">
+    <Text>café<![CDATA[<content>]]><?inside keep?><!-- excluded --></Text>
+  </p:First>
+  <Gap Id="unsigned">unsigned</Gap>
+  <Second Id="beta" xmlns:p="urn:shadow">
+    <p:Text>two&#xD;lines</p:Text>
+    <empty xmlns=""/>
+  </Second>
+  <After>unsigned too</After>
+</Envelope>

@@ -1,0 +1,1 @@
+<d:root xmlns="urn:default" xmlns:d="urn:xmlsecurity:transition" xmlns:q="urn:q" xmlns:z="urn:unused" xml:lang="en"><d:Keep n="1">left<!--retain--><d:Cleared xmlns="">gap</d:Cleared></d:Keep><d:Omitted xmlns:q="urn:q:changed" xml:base="outer/"><d:Keep q:attribute="yes" n="2">right</d:Keep></d:Omitted></d:root>

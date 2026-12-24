@@ -1,0 +1,4 @@
+<Second xmlns="urn:envelope" Id="beta">
+    <p:Text xmlns:p="urn:shadow">two&#xD;lines</p:Text>
+    <empty xmlns=""></empty>
+  </Second>

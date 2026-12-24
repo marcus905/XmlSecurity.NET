@@ -1,0 +1,2 @@
+<?mixed format="xml"?>
+<e:Envelope xmlns:e="urn:xmlsecurity:envelope" xmlns="urn:default" xmlns:p="urn:inclusive" xml:base="outer/" xml:id="container" xml:lang="en" Id="envelope"><e:Item Id="canonical">one<!-- omitted -->&#xD;two</e:Item><e:Item Id="exclusive"><e:Shadow xmlns:p="urn:shadow">three</e:Shadow><e:Cleared xmlns="">four</e:Cleared></e:Item></e:Envelope>
