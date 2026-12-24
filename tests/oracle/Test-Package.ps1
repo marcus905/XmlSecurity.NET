@@ -13,8 +13,22 @@ if ((Get-FileHash $package).Hash -ne $Sha256) { throw 'Downloaded package hash m
 $tests = 'tests/XmlSecurity.NET.Tests/XmlSecurity.NET.Tests.csproj'
 $runner = 'tests/oracle/SignForOracle/SignForOracle.csproj'
 $env:CandidateVersion = $Version
+$config = Join-Path $feedPath 'NuGet.Config'
+@'
+<configuration>
+  <packageSources>
+    <clear />
+    <add key="candidate" value="." />
+    <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
+  </packageSources>
+  <packageSourceMapping>
+    <packageSource key="candidate"><package pattern="XmlSecurity.NET" /></packageSource>
+    <packageSource key="nuget.org"><package pattern="*" /></packageSource>
+  </packageSourceMapping>
+</configuration>
+'@ | Set-Content $config
 foreach ($project in $tests, $runner) {
-    dotnet restore $project --source $feedPath --source https://api.nuget.org/v3/index.json
+    dotnet restore $project --configfile $config
 }
 $cache = (dotnet nuget locals global-packages --list) -replace '^global-packages: ', ''
 $restored = Join-Path $cache "xmlsecurity.net/$Version/xmlsecurity.net.$Version.nupkg"
