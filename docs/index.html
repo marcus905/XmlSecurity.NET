@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sign and verify XMLDSIG and XAdES documents, check archive timestamps, and encrypt XML in .NET 10.">
+  <title>XmlSecurity.NET | XML signatures and encryption for .NET 10</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #142c3c;
+      --teal: #006761;
+      --line: #cbd9dc;
+      font: 17px/1.6 system-ui, sans-serif;
+      background: #f7faf9;
+      color: var(--ink);
+    }
+    body { margin: 0; }
+    header, main, footer { width: min(1120px, 90%); margin: auto; }
+    header, footer, nav { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    header, footer { justify-content: space-between; padding: 1.4rem 0; }
+    header { border-bottom: 1px solid var(--line); }
+    a { color: var(--teal); text-underline-offset: .22em; }
+    a:hover { text-decoration-thickness: 2px; }
+    .brand { font-size: 1.15rem; font-weight: 750; color: var(--ink); text-decoration: none; }
+    .brand span { color: var(--teal); }
+    nav, footer { font-size: .9rem; }
+    .hero { display: grid; grid-template-columns: 1fr 1.13fr; gap: 5%; align-items: center; padding: 5rem 0; }
+    h1 { font-size: clamp(2.4rem, 4.7vw, 4.1rem); line-height: 1.07; letter-spacing: -.055em; margin: 0; }
+    h2 { font-size: 1.25rem; line-height: 1.3; margin: 0; }
+    p { margin: 1rem 0; }
+    .lead { color: #415665; font-size: 1.08rem; max-width: 46ch; }
+    .install { display: inline-block; background: var(--teal); color: white; text-decoration: none; font-weight: 650; padding: .65rem 1.15rem; border-radius: .4rem; }
+    .install:hover { background: #004e4a; }
+    .example { min-width: 0; background: #102b3b; color: #ebf4f6; padding: 1.55rem; border-radius: .85rem; }
+    .example h2 { color: #91e6d7; }
+    pre { font: .85rem/1.65 ui-monospace, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; margin: 1.2rem 0 0; }
+    .command { color: #b6e9ff; border-bottom: 1px solid #3c5260; padding-bottom: 1rem; }
+    .example p { font-size: .9rem; color: #cddce3; margin-bottom: 0; }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; border-block: 1px solid var(--line); padding: 2.3rem 0; }
+    .features p { color: #415665; font-size: .96rem; margin-bottom: 0; }
+    @media (max-width: 850px) {
+      .hero, .features { grid-template-columns: 1fr; gap: 1.8rem; }
+      .hero { padding: 2.8rem 0; }
+      .example { padding: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./">XmlSecurity<span>.NET</span></a>
+    <nav aria-label="Project links">
+      <a href="https://github.com/marcus905/XmlSecurity.NET/blob/main/docs/using-xmlsecurity.md">API guide</a>
+      <a href="https://github.com/marcus905/XmlSecurity.NET/blob/main/docs/supported-profiles.md">Supported profiles</a>
+      <a href="https://github.com/marcus905/XmlSecurity.NET">GitHub</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <h1>XML signatures and encryption for .NET 10</h1>
+        <p class="lead">Sign and verify XML documents, check XAdES archive timestamps, and encrypt elements or content. Your application chooses the trusted certificates and decides how to validate them.</p>
+        <a class="install" href="https://www.nuget.org/packages/XmlSecurity.NET">Get the NuGet prerelease</a>
+      </div>
+      <section class="example">
+        <h2>Verify an enveloped XAdES signature</h2>
+        <pre class="command"><code>dotnet add package XmlSecurity.NET --prerelease</code></pre>
+        <pre><code>using System.Security.Cryptography.X509Certificates;
+using XmlSecurity.NET;
+
+using var signer = X509CertificateLoader
+    .LoadCertificateFromFile("trusted-signer.cer");
+using var xml = File.OpenRead("signed-document.xml");
+
+var payload = XadesVerifier.VerifySameDocument(xml, signer)
+    ?? throw new InvalidDataException("Verification failed.");</code></pre>
+        <p>Use a certificate your application already trusts. The result contains the authenticated XML bytes with the containing signature excluded.</p>
+      </section>
+    </section>
+    <section class="features" aria-label="Library capabilities">
+      <article>
+        <h2>XMLDSIG</h2>
+        <p>Verify same-document and detached references. Inspect the exact digest input after transforms such as XPath Filter 2.0 and Canonical XML 1.1.</p>
+      </article>
+      <article>
+        <h2>XAdES</h2>
+        <p>Sign Baseline B documents and add long-term evidence. Check each archive timestamp’s imprint and token signature separately.</p>
+      </article>
+      <article>
+        <h2>XML Encryption</h2>
+        <p>Encrypt an element or its content with AES-256-GCM. Wrap the content key for up to 16 named RSA recipients.</p>
+      </article>
+    </section>
+  </main>
+  <footer>
+    <a href="https://github.com/marcus905/XmlSecurity.NET/blob/main/LICENSE">MIT license</a>
+    <nav aria-label="Project details">
+      <a href="https://github.com/marcus905/XmlSecurity.NET/blob/main/docs/interoperability.md">DSS and Santuario tests</a>
+      <a href="https://github.com/marcus905/XmlSecurity.NET/blob/main/SECURITY.md">Report a vulnerability</a>
+    </nav>
+  </footer>
+</body>
+</html>
